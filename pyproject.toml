@@ -1,6 +1,6 @@
 [project]
 name = "Dex1B"
-version = "0.0.5"
+version = "0.0.6"
 description = "Dex1B - Learning with 1B Demonstrations for Dexterous Manipulation"
 authors = [
     { name = "Phil Wang", email = "lucidrains@gmail.com" }
@@ -28,7 +28,7 @@ dependencies = [
     "einops>=0.8.0",
     "einx>=0.3.0",
     "torch>=2.0",
-    "torch-einops-utils>=0.1.11",
+    "torch-einops-utils>=0.2.10",
     "x-mlps-pytorch",
     "x-transformers>=2.5.3",
 ]
@@ -38,9 +38,30 @@ Homepage = "https://pypi.org/project/Dex1B/"
 Repository = "https://github.com/lucidrains/Dex1B"
 
 [project.optional-dependencies]
-examples = []
+examples = [
+    "fire",
+    "mujoco>=3.0",
+    "numpy",
+    "pillow",
+    "scipy",
+]
+eval = [
+    "mujoco>=3.0",
+    "scipy",
+]
 test = [
-    "pytest"
+    "pytest",
+    "scipy",
+]
+
+[dependency-groups]
+dev = [
+    "fire",
+    "mujoco>=3.0",
+    "numpy",
+    "pillow",
+    "pytest",
+    "scipy",
 ]
 
 [tool.pytest.ini_options]

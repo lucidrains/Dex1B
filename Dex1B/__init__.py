@@ -9,7 +9,43 @@ from Dex1B.Dex1B import (
     smoothness_loss,
     joint_limit_loss,
     self_penetration_loss,
+    estimate_contact_normals,
+    force_closure_loss,
+    task_wrench_space_loss,
     associate_pose_with_object_point,
     debias_sample,
-    post_optimize
+    post_optimize,
+    optimize_grasp,
+    optimize_articulation,
+    plan_reaching_trajectory,
+    generate_lifting_trajectory,
+    generate_articulation_trajectory,
+    IterativeDataEngine,
+)
+
+from Dex1B.kinematics import (
+    LinkSpec,
+    KinematicChainFK,
+    ConvexDecompositionMeshSDF,
+    MeshSDF,
+    load_obj_submeshes,
+    capsule_spheres,
+    box_spheres,
+    ortho6d_to_matrix,
+    matrix_to_ortho6d,
+    euler_xyz_to_matrix,
+    matrix_to_euler_xyz,
+    quat_wxyz_to_matrix,
+    axis_angle_to_matrix,
+    rotation_angle_distance,
+    optimize_continuous_euler,
+)
+
+from Dex1B.eval import (
+    compute_penetration,
+    compute_contact_ratio,
+    compute_q1_score,
+    compute_joint_entropy,
+    GraspEvalResult,
+    MuJoCoGraspValidator,
 )
